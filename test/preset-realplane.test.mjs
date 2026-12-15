@@ -31,6 +31,15 @@ import { join } from 'node:path'
 const ELECTRON = join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'Programs', 'DeepSeek Harness', 'DeepSeek Harness.exe')
 const ASAR_NM = join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'Programs', 'DeepSeek Harness', 'resources', 'app.asar', 'dsh', 'node_modules')
 const hasElectron = existsSync(ELECTRON)
+/** 桌面 profile 是否启用了本 bundle —— 关闭时真机平面里没有这些行，断言应跳过而不是误报。 */
+const PROFILE_ENABLED = (() => {
+  try {
+    const pkg = JSON.parse(readFileSync(join(homedir(), '.dsh', 'profiles', 'desktop', 'package.json'), 'utf8'))
+    return (pkg?.dsh?.profile?.bundles ?? []).includes('@zws/dsh-jianbao')
+  } catch {
+    return false
+  }
+})()
 
 const PROBE = [
   // Windows 路径含反斜杠，直接拼进 JS 源码会被当成转义符（实测变成 'C:Users……'）。
@@ -84,6 +93,7 @@ function probeRealPlane() {
 
 test('真机 asar 平面：顶层服务行 + 预设声明行各 1 份', async (t) => {
   if (!hasElectron) { t.skip('未找到桌面版安装'); return }
+  if (!PROFILE_ENABLED) { t.skip('桌面 profile 未启用 @zws/dsh-jianbao，跳过真机平面断言'); return }
   const r = probeRealPlane()
   // 顶层：provide Remote 服务 + 提示段。必须在预设外，否则
   //   不 isolate → leakedServices 判泄漏，mountPreset 抛；
@@ -105,11 +115,12 @@ test('真机 asar 平面：顶层服务行 + 预设声明行各 1 份', async (t
 
 test('真机 asar 平面：预设声明含 15 行、提示词已内联', async (t) => {
   if (!hasElectron) { t.skip('未找到桌面版安装'); return }
+  if (!PROFILE_ENABLED) { t.skip('桌面 profile 未启用 @zws/dsh-jianbao，跳过真机平面断言'); return }
   const r = probeRealPlane()
   assert.equal(r.preset.id, 'jianbao')
   assert.equal(r.preset.name, '简报模式')
   assert.equal(r.preset.pluginIds.length, 14)
-  for (const need of ['persona', 'tool-pwsh', 'tool-fs', 'tool-executor-ptc', 'compaction']) {
+  for (const need of ['persona', 'tool-pwsh', 'tool-fs', 'tool-registry-ptc', 'compaction']) {
     assert.ok(r.preset.pluginIds.includes(need), '缺行: ' + need)
   }
   assert.equal(r.preset.pluginIds.includes('agent-instructions'), false, '不许注入 AGENTS.md')

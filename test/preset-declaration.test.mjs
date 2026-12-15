@@ -56,7 +56,7 @@ test('插件行齐全：15 行，且不含 agent-instructions', () => {
   const plugins = preset.config.plugins
   assert.equal(plugins.length, 14, '插件行数量变了要同步改这条断言')
   const ids = plugins.map((r) => r.id)
-  for (const need of ['persona', 'tool-pwsh', 'tool-fs', 'tool-executor-ptc', 'compaction']) {
+  for (const need of ['persona', 'tool-pwsh', 'tool-fs', 'tool-registry-ptc', 'compaction']) {
     assert.ok(ids.includes(need), '缺行: ' + need)
   }
   // 预设里**不该**有 jianbao 行：三只工具由顶层 apply() 一起注册。

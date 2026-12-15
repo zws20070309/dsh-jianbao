@@ -44,7 +44,12 @@ test('真机链路：非简报预设的会话里，提示段整段消失、三�
   const r = runProbe()
 
   assert.equal(r.ptc.hasSection, false, 'ptc 会话里不许出现「## 简报写作」')
-  assert.deepEqual(r.ptc.jianbaoTools, [], 'ptc 会话的工具面里不许出现 jianbao_*')
+  assert.deepEqual(
+    r.ptcRestriction,
+    [{ deny: ['jianbao_state', 'jianbao_save', 'jianbao_render'] }],
+    'ptc agent 建立时必须被 deny 三只简报工具（0.3.0 起 register 的 when 选项已移除）',
+  )
+  assert.deepEqual(r.jianbaoRestriction, [], '简报预设的 agent 不该被限制')
 
   assert.equal(r.jianbao.hasSection, true, '简报预设里提示段必须在')
   assert.deepEqual(
