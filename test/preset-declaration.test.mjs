@@ -16,7 +16,8 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
 
-const PATCH = '<repo>/cordis.patch.yml'
+const ROOT = join(import.meta.dirname, '..')
+const PATCH = join(ROOT, 'cordis.patch.yml')
 const YAML = join(homedir(), '.dsh', 'profiles', 'node_modules', 'js-yaml', 'index.js')
 
 function loadPatch() {
@@ -108,10 +109,10 @@ test('代码注册路径已彻底删除（preset/index.js 不复存在）', () =
   // 而 registry 用它自己所在 Loader 的 baseUrl 解析子行裸包名（asar 平面），
   // @zws/dsh-jianbao 只在 profile 平面 —— 解析不到 → 整份预设 broken。
   // 留着这个文件就有人可能给它加回补丁行，所以直接删掉。
-  const retired = '<repo>/preset/index.js'
+  const retired = join(ROOT, 'preset', 'index.js')
   assert.equal(existsSync(retired), false, 'preset/index.js 必须已删除，否则会重新引入代码注册路径')
   // package.json 也不许再导出它。
-  const pkg = JSON.parse(readFileSync('<repo>/package.json', 'utf8'))
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
   assert.equal(
     Object.keys(pkg.exports).includes('./preset'),
     false,

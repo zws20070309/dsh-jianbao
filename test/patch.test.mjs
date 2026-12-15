@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-const path = '<repo>/cordis.patch.yml'
+const path = join(import.meta.dirname, '..', 'cordis.patch.yml')
 const text = readFileSync(path, 'utf8')
 
 /** 极简 YAML 顶层解析：只认 `- insert:` 与 `- id:` 两种补丁开头。 */

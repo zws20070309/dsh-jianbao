@@ -4,7 +4,7 @@
 
 - 环境：Windows，python 3.10.11，PyMuPDF 1.28.2
 - 被测：`<workspace>\_tmp\word-export.pdf`
-- 参考：`<参考目录>\<参考样张>.pdf`
+- 参考：`<参考目录>\简报\<参考样张>.pdf`
 - 工作目录：`<workspace>`（`tools\geometry-diff.mjs` 是指向 `dsh-jianbao/tools/geometry-diff.mjs` 的一行转发入口）
 
 ---
@@ -20,8 +20,8 @@ node tools/geometry-diff.mjs _tmp/word-export.pdf "远端仓库参考内容/简�
 
 ```text
 geometry-diff — PDF 版式几何对比（像素级复刻验收）
-  ours : <workspace>\_tmp\word-export.pdf
-  ref  : <参考目录>\<参考样张>.pdf
+ours : <workspace>\_tmp\word-export.pdf
+ref  : <参考目录>\简报\<参考样张>.pdf
   pages: ours 4 / ref 4    pymupdf 1.28.2    tol 0.50pt
   dx = ours - ref（正=我们更靠右）；dy = 基线 y 差（正=我们更靠下）
 

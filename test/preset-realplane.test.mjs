@@ -42,7 +42,7 @@ const PROFILE_ENABLED = (() => {
 })()
 
 const PROBE = [
-  // Windows 路径含反斜杠，直接拼进 JS 源码会被当成转义符（实测变成 'C:Users……'）。
+  // Windows 路径含反斜杠，直接拼进 JS 源码会被当成转义符（实测变成 'C:Users…'）。
   // JSON.stringify 会正确转义，同时也支持任意引号。
   "const nm = " + JSON.stringify(ASAR_NM),
   "const boot = require(nm + '/@deepseek-ai/dsh-app-boot/lib/index.js')",

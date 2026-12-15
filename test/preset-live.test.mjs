@@ -13,7 +13,7 @@ import { homedir } from 'node:os'
 
 import { syncBundledSkills } from '../lib/index.js'
 
-const PATCH = '<repo>/cordis.patch.yml'
+const PATCH = join(import.meta.dirname, '..', 'cordis.patch.yml')
 
 /** cordis 求值 !!js 的方式，原样照抄（cordis-plugin-loader）。 */
 function cordisEvaluate(ctx, expr) {
